@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 864" width="1280" height="864" role="img" aria-labelledby="t d">
   <title id="t">The skill box</title>
-  <desc id="d">The pixel mascot carries a toolbox; thirteen skills come out of it: light-research, skill-forge, video-transcript, media-download, web-fetch, site-design, mac-control, geo-seo, repo-showcase, promo-codes, apple-design, unslop and impeccable.</desc>
+  <desc id="d">The pixel mascot carries a toolbox; fourteen skills come out of it: light-research, skill-forge, video-transcript, media-download, web-fetch, site-design, mac-control, geo-seo, repo-showcase, promo-codes, apple-design, unslop, impeccable and roblox-aaa-visuals.</desc>
   <defs>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -157,6 +157,14 @@
       <rect class="ic" x="18" y="18" width="44" height="30" rx="4"/><path class="ic" d="M26 33l6 6 12-12"/><path class="ic" d="M50 24h6M50 31h6M50 38h6"/>
       <text x="18" y="76" class="mono" font-size="16" fill="#F0EEE6">impeccable</text>
       <text x="18" y="100" font-size="14" fill="#A8A69E">design audit and polish</text>
+    </g>
+    <!-- roblox-aaa-visuals -->
+    <g transform="translate(696 688)">
+      <rect class="card" width="248" height="118" rx="14"/>
+      <path class="ic" d="M36 18l16 9v18l-16 9-16-9V27z"/><path class="ic" d="M36 36V54M36 36l16-9M36 36L20 27"/>
+      <circle cx="58" cy="22" r="3" fill="#D97757"/>
+      <text x="18" y="76" class="mono" font-size="16" fill="#F0EEE6">roblox-aaa-visuals</text>
+      <text x="18" y="100" font-size="14" fill="#A8A69E">PBR, lighting, water, AAA</text>
     </g>
   </g>
 </svg>
