@@ -12,13 +12,14 @@ Before tweaking a single light or texture, inspect the **structural logic** of e
    - **Steel I-beams & industrial girders** belong on bolted steel stanchions, concrete piers with steel baseplates, or reinforced concrete collars.
 2. **Never Leave Unexplained Cantilevers or Floating Volumes**:
    - Any balcony, catwalk, bridge, platform, or gantry extending >3 studs from a wall requires visible structural support: angled knee braces, stone corbels, steel struts, suspension cables anchored to roof trusses, or concrete brackets.
-3. **Transition Pieces (No Raw Box-Into-Box Intersections)**:
-   - Every vertical-to-horizontal junction needs a transitional molding:
+3. **Transition Pieces (No Raw Box-Into-Box Intersections - and NEVER Cylinder "Boudins")**:
+   - Every vertical-to-horizontal junction needs a real architectural transitional molding:
      - Column meeting floor -> **plinth / molded base**.
      - Column meeting arch/ceiling -> **capital + abacus + springer stone**.
-     - Wall meeting floor -> **baseboard / wainscoting / curb**.
-     - Wall meeting ceiling -> **cornice / frieze / beam pocket**.
+     - Wall meeting floor -> **flat/stepped baseboard / wainscoting / beveled curb** (must break cleanly at every doorway threshold, never crossing an open door!).
+     - Wall meeting top/ledge/parapet -> **stepped or chamfered architectural coping stone / cornice / frieze / beam pocket**.
      - Pipe/cable entering wall -> **flange / collar / junction box**.
+   - **STRICT ANTI-PATTERN - NO CYLINDER "BOUDINS" (SAUSAGE-TUBE BORDERS)**: Never convert rectangular wall tops, ledges, parapets, curbs, baseboards, trim moldings, or platform edges into `PartType.Cylinder` tubes to chase an "anti-box" metric or fake rounded bevels! Round cylinders glued onto straight masonry/concrete/stone walls read immediately as cheap amateur rubber tubes ("boudins") and destroy AAA architectural credibility. Reserve `Cylinder` primitives strictly for genuinely cylindrical objects (columns, handrails, pipes, shafts, lamps), and build all architectural wall/ledge/curb/parapet borders from clean stepped/chamfered architectural copings or sculpted Blender `MeshPart` moldings.
 4. **Termination Rule for Conduits, Pipes & Beams**:
    - Every pipe, vent duct, wire, cable, chain, or rail must start and terminate cleanly inside a wall, machine housing, floor manifold, truss, or another conduit - NEVER hanging cut off in mid-air.
 5. **Sealed Interior Shells**:

@@ -74,6 +74,7 @@ Execute in this order so each layer reinforces the next instead of compensating 
 - Using `Glass` material over translucent water, particles, or decals (Roblox `Glass` hides translucent objects behind it).
 - Leaving gaps in indoor ceilings/walls (causes outdoor sky reflections to bleed inside under `Future` lighting).
 - Disproportionate architecture (huge stone columns holding up a flimsy wood truss roof, floating props, bare 90-degree box edges with zero trim).
+- Gluing cylindrical "boudin" (sausage-tube) `PartType.Cylinder` primitives along wall tops, ledges, curbs, parapets, baseboards, or platform edges to fake bevels or architectural borders (never use round cylinders as wall trim; use clean stepped/chamfered architectural copings, flat/beveled trim profiles, or sculpted Blender `MeshPart` moldings, reserving cylinders strictly for genuinely cylindrical elements such as columns, handrails, and industrial pipes).
 - Using `Terrain` Water in non-swimmable hazard pits where swimming breaks game rules.
 
 ## On Script Error
