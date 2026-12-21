@@ -46,11 +46,13 @@ Execute in this order so each layer reinforces the next instead of compensating 
    - Verify load paths before lighting or texturing: massive stone pillars must support proportional stone arches/rib vaults (never a thin wooden shed roof); overhangs need corbels/brackets; pipes and cables must terminate cleanly into walls or housings; no unsealed black voids behind windows or roofs (breaks Indoor Dynamic Environment Maps).
    - Check macro/meso/micro detail density: never place a high-detail mesh next to an untextured flat block.
    - Smooth curved geometry only: never approximate arches, vaults, domes, or pipes with tilted rectangles or low-segment polygons (`>= 20` to `24` radial/curve segments in Blender, dense Bezier/curved staves in Luau).
-   - Parsimonious grounded catalog dressing: exploit existing catalog assets for logical wall/alcove micro-details and optional cover/climb props, and strictly avoid random or floating streetlamps.
+   - Parsimonious grounded catalog dressing: exploit existing catalog assets for logical wall/alcove micro-details and optional cover/climb props, and strictly avoid random or floating streetlamps. Target the weakest non-AAA elements surgically first (bare cover blocks, raw balcony undersides, primitive benches/counters/cranes/luminaires, floating wall plaques) instead of vague global tweaks.
+   - Visual stairs over smooth slope hitboxes: on fast arcade arenas where smooth ramp movement is required, keep the existing smooth invisible ramp hitbox unchanged and place real non-collidable (`CanCollide = false`) architectural stair treads + stringers aligned within `<= 0.2 stud` of the slope pitch line.
 2. **PBR Material & Texture Foundation (`pbr-materials-textures.md`)**
    - Calibrate albedo in physical range (sRGB 30 to 235; never pure 0 or 255). Darken wet/polished floors slightly so specular highlights pop.
    - Verify OpenGL Y-up normal maps (`Normal_GL`), binary dielectric/metal `MetalnessMap`, and intentionally varied `RoughnessMap` (roughness contrast sells realism faster than polygon count).
    - Remember precedence: `SurfaceAppearance` overrides `MaterialVariant` and `BasePart.Reflectance`. `MaterialVariant` overrides `BasePart.Reflectance`.
+   - Native geometry for PBR: always use native `WedgePart` or `MeshPart` (never `Part + SpecialMesh(Wedge)`, which strips `MaterialVariant`), ensure `part.Material == MaterialVariant.BaseMaterial`, and avoid built-in Roblox `Slate` under local `PointLight`s (bumpy specular foil look; use matte `Concrete` + custom `MaterialVariant`).
    - Use `MaterialPattern.Organic` on large natural surfaces (rock, dirt, sand, concrete) and trim sheets on modular architecture.
 3. **Lighting & Bounce Hierarchy (`lighting-mastery.md`)**
    - Set `LightingStyle = Realistic` (`Future`), `GlobalShadows = true`, `ShadowSoftness = 0.12` to `0.22`.
@@ -60,10 +62,10 @@ Execute in this order so each layer reinforces the next instead of compensating 
 4. **Atmosphere, Sky, Volumetrics & Liquids (`volumetrics-atmosphere-sky.md`, `water-and-lava-aaa.md`)**
    - Match custom 6-face `Sky` cubemap sun halo within 5 degrees of `ClockTime`/`GeographicLatitude`.
    - Tune `Atmosphere` (`Density <= 0.40` for clear readability, zero khaki/olive tint).
-   - Add directional `Beam` godrays from skylights/windows/pits and upgrade any water or lava pit with the full 6-layer depth + caustic/vein + upward bounce + particle recipe.
+   - Add directional `Beam` godrays from skylights/windows/pits (`Beam.Segments >= 10`, NEVER `1` with zero-alpha endpoints which renders invisible; set local `Attachment.Position` offsets rather than `WorldPosition` before `Parent`; in `@lune/roblox`, always write `att.CFrame = roblox.CFrame.new(...)` because `att.Position` does not serialize `CFrame` in `.rbxm`) and upgrade any water or lava pit with the full 6-layer depth + caustic/vein + upward bounce + particle recipe.
 5. **Post-Processing & Performance Scaling**
    - Subtle polish only: `ColorCorrection` (`Contrast 0.05` to `0.20`, `Saturation -0.05` to `0.20`), `Bloom` (`Threshold 1.1` to `2.2`, `Intensity 0.15` to `0.40`), `ExposureCompensation` (`-0.4` to `+0.6`). Keep `DepthOfField` off during active gameplay.
-   - Cap textures at 1024 px for world surfaces (512 px for minor props), gate heavy particles/beams/grass on low graphics quality, and avoid overlapping high-range shadow lights.
+   - Cap textures at 1024 px for world surfaces (512 px for minor props), set `CastShadow = false` on non-structural high vaults, fine trim moldings, and corridor ceilings (-70% to -80% shadow triangles), gate heavy particles/beams/grass on low graphics quality, and avoid overlapping high-range shadow lights.
 
 ## Quick Anti-Pattern Checklist (Instant Rejects)
 
