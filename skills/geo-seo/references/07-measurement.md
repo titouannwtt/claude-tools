@@ -348,3 +348,40 @@ One page, always the same outline:
 6. **"ia" channel**: visits per assistant host, with the undercounting warning.
 7. **Off-site**: actions taken, mentions obtained, next actions.
 8. **Questions for the human**: pending decisions (personal accounts, legal, publication).
+
+## 9. Automated LLM Search Benchmarking, Bing API and Same-Hour Forensics (December 2026)
+
+### 9.1 Automated OpenAI Search benchmark (J0 vs J+4 vs J+14)
+
+- **Generic method**: complement manual panels with a repeatable script calling the OpenAI Responses API with
+  `web_search` enabled on a fixed set of 8 to 12 unbranded user prompts (multi-language). Record for each
+  prompt: whether the brand is cited, its rank in the shortlist, exact URL cited (site vs GitHub vs
+  directory), whether any limit/quota caveat appears, and which competitors are cited. Save timestamped JSON
+  baselines (J0 before changes, then J+4 and J+14) to measure real movement.
+- **Jam Jam example**: J0 baseline on 2026-12-24 (`gpt-5.4-mini` + `web_search`, 8 prompts) scored 4/8 cited,
+  3/8 ranked #1 (`chordify_alt`, `audio_to_tab`, `lyrics_lrc`), #4 on `mastering_en`, 0/4 limit mentions, and
+  revealed that 100% of cited competitors on `stem_splitter` and `landr_alt` were GitHub repositories. This
+  directly triggered the 5-repo GitHub alignment and `/landr-alternative/` launch.
+
+### 9.2 Bing Webmaster Tools API (upstream index for ChatGPT Search)
+
+- **Generic method**: connect the site to Bing Webmaster Tools (one-click import from Google Search Console),
+  generate a read-only API key (stored outside Git, `chmod 600`), and query `GetRankAndTrafficStats`,
+  `GetCrawlStats` (`InIndex`, `CrawledPages`, `InLinks`, `Code4xx`, `Code5xx`), `GetPageStats` and
+  `GetQueryStats`.
+- **Jam Jam example**: when ChatGPT referrals dropped sharply on Dec 17-18, querying Bing's API proved
+  within minutes that Bing had NOT penalized the site (impressions rose +41% on Dec 17 to 1,228; clicks hit a
+  record 71 on Dec 20; `InIndex` reached a record 1,415 pages with 0 5xx errors), while exposing the true
+  structural bottleneck: only 85 `InLinks` known to Bing, validating off-site directory and GitHub work as
+  priority #1.
+
+### 9.3 AI bot server logs and same-hour UTC comparisons
+
+- **Generic method**: split Caddy/Nginx access logs into a dedicated AI-bot log (`OAI-SearchBot`,
+  `ChatGPT-User`, `GPTBot`, `PerplexityBot`, `ClaudeBot`) and always compare intraday traffic using an
+  **exact same-hour UTC window** (`00:00 -> HH:MM UTC`) across consecutive days. Never compare a partial day
+  or a major holiday (Dec 24-25) against a full midweek day.
+- **Jam Jam example**: hourly beacon forensics isolated the exact inflection point of the December ChatGPT
+  drop to `2026-12-17 20:00 UTC` (18 hours after a major homepage + entity refactor and a 2x `OAI-SearchBot`
+  crawl spike), while `ai-bots.log` proved empirically that `OAI-SearchBot` read `/llms.txt` 0 times in 14
+  days, stopping wasted effort on daily `llms.txt` edits.

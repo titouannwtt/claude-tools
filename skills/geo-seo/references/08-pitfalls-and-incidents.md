@@ -372,3 +372,65 @@ pages x 5 widths x 2 themes reviewed.
 8. Measurement obeys the privacy policy, not the other way round.
 9. A visual QA on the final build, at 400 px at least, in each language.
 10. `ETAT.md` up to date at each batch, one file per agent, one PR per batch.
+
+---
+
+## H. Post-launch GEO & ASO incidents (December 2026 field study)
+
+### H1. Advertising limits or free-account walls in public copy drops AI citations
+
+- **Symptom**: ChatGPT referrals to `/mastering/` dropped from 158/day (Dec 16) to 52/day (Dec 20), even
+  though Google and Bing traffic remained flat or growing.
+- **Cause**: commits on Dec 18-19 added "free account required to export" and numeric daily caps into tool
+  pages, blog posts and `llms.txt`. Generative assistants read those limits and ranked "free, no sign-up"
+  competitors ahead.
+- **Fix**: removed all quota/limit/free-account wording across 13 unlocked tools, 6 blog posts and `llms.txt`,
+  focusing strictly on what is free and immediate without an account, while keeping backend rate limits
+  active and server API quotas clearly documented on `/developers/`.
+- **Guardrail**: separate marketing copy (free value, no friction) from technical API documentation
+  (explicit server quotas to protect heavy compute). Re-check OpenAI Search benchmark outputs for "limit"
+  or "account required" caveats.
+
+### H2. Multi-tool entity unification + `/about/` `noindex` diluting specialist tool pages
+
+- **Symptom**: starting `2026-12-17 20:00 UTC` (18 hours after a homepage multi-tool refactor + entity
+  unification + `/about/` `noindex`), ChatGPT traffic dropped 37-60% across specialist pages
+  (`/transcription/` -75%, `/detection/` -79%, `/mp3-to-chords/` -98%, `/` -57%), while Google and Bing
+  showed zero drop and `/stem-splitter/` rose +31%.
+- **Cause**: three combined factors: (1) turning the homepage into a 110 KB / 88-link catalog AND setting
+  `WebPage.about: #software` (pointing to the generic 19-tool entity) on every specialist tool page diluted
+  per-tool semantic focus for ChatGPT Search; (2) adding `noindex` to `/about/` 26 minutes later weakened
+  the E-E-A-T entity anchor (`AboutPage` + `sameAs`); (3) an `OAI-SearchBot` crawl spike (98 hits on Dec 17,
+  `/` crawled 24x on Dec 18) immediately re-indexed the new state.
+- **Fix (scheduled in one clean post-freeze batch)**: keep the valid cross-platform `SoftwareApplication`
+  entity on the homepage, but point each specialist tool page's `WebPage.about` to its own `WebApplication`
+  node (`isPartOf: #software`), and re-index `/about/` for brand identity + `sameAs` while keeping private
+  publisher postal details exclusively on `/legal-notice/` (`noindex`).
+- **Guardrail**: never `noindex` the brand's `/about/` page to hide personal legal details (isolate personal
+  legal notices on `/legal-notice/` instead), and never overwrite specialist page `about` semantics with a
+  generic multi-product node.
+
+### H3. High-frequency HTML & `llms.txt` churn destabilizing index evaluation
+
+- **Symptom**: 56 showcase commits in 10 days (Dec 14-24) touching `Base.astro`, `page-dates.ts`, titles and
+  `llms.txt` almost daily, making causal attribution difficult and triggering constant re-crawling.
+- **Cause**: reactive day-to-day tweaking on `llms.txt` and live pages in response to daily traffic noise.
+  Server logs (`ai-bots.log`) proved `OAI-SearchBot` requested `/llms.txt` 0 times in 14 days anyway.
+- **Fix**: institute a strict **14-day SEO/GEO freeze** after any major release batch, measure on J+4 and
+  J+14 with same-hour UTC windows + automated OpenAI benchmark + Bing API, then ship one consolidated batch.
+- **Guardrail**: edit `llms.txt` only when adding/removing a major tool; batch structural SEO changes on a
+  biweekly or monthly cadence, never daily.
+
+### H4. Mobile store listings (App Store & Google Play) drifting behind shipped code
+
+- **Symptom**: audit of live App Store and Google Play listings in December 2026 showed they still advertised
+  "discreet ads" (even though mobile ads had been completely removed on Oct 28), listed a closed beta feature
+  ("Composer"), stated "17/19 free sounds" (all 142 were now free) and "21 instruments" (31 shipped), used
+  "Friends" (violating the asymmetric social model), and omitted 5 high-volume mobile tools (6-Stem Splitter,
+  Vocal Remover, Audio-to-Tab, offline Key/BPM, on-device Mastering). Titles also wasted 6 to 10 characters.
+- **Cause**: store metadata was updated once at launch and never tied to feature releases.
+- **Fix**: full 10-language ASO overhaul (20 Google Play locales pushed live + 10 App Store live promotional
+  texts + 10-language `data.py` validated with 0 violations for the next iOS submission).
+- **Guardrail**: treat store listings like published documentation: verify every claim against mobile code
+  (`app-map`, feature flags) before every minor release, run automated character-limit and zero-duplicate
+  keyword checks, and remember Apple's API rejects emojis in descriptions (HTTP 409).

@@ -258,6 +258,45 @@ attributes any particular effect"); German H/B notation is explained without pro
 1. Technical and sitemap (`03`), otherwise the content will be neither crawled nor dated.
 2. Accuracy: inventory of figures, generated reference table, figures check.
 3. Existing pages already ranking in positions 5 to 20: In short block, titles and descriptions, FAQ, date.
-4. Pages for measured needs without a page, then citable reference articles.
+4. Pages for measured needs without a page, then citable reference articles and comparative "Query Fan-Out" guides.
 5. Localized translations per language (`05-multilingual.md`), only complete pages.
 6. External mentions (`06-off-site.md`), then measurement (`07-measurement.md`).
+
+## 14. Post-launch editorial lessons (December 2026)
+
+### 14.1 Free-tool framing vs quota transparency
+
+- **Generic rule**: on public showcase pages and tool landing pages, highlight what is genuinely free and
+  immediately usable without an account (e.g. "Free, no sign-up, WAV export, local in browser"). Do NOT
+  lead with numeric caps, daily ceilings or "free account required" caveats in marketing prose or `llms.txt`:
+  generative engines summarize those caveats as friction ("free but limited") and rank frictionless
+  alternatives above you. Keep technical rate limits enforced in the application/API backend, and document
+  API quotas transparently on dedicated developer documentation pages (`/developers/`, OpenAPI spec) where
+  protecting server compute is expected.
+- **Jam Jam example**: when `/mastering/` copy introduced "free account required to export" and numeric
+  daily caps (Dec 18-19, 2026), ChatGPT referrals dropped from 158/day (Dec 16) to 52/day (Dec 20). Removing
+  quota mentions across 13 free tool pages, 6 blog posts and `llms.txt` (batches `2.72.0` to `2.73.0`) while
+  preserving server-side rate limits brought quota caveats to 0/4 in the OpenAI Search benchmark and helped
+  `/mastering/` pageviews rebound +66% vs the trough on Dec 25.
+
+### 14.2 Comparative "Query Fan-Out" pages
+
+- **Generic rule**: modern AI search engines (Google AI Overviews, ChatGPT Search) decompose broad user
+  prompts into comparative sub-queries ("best free alternative to [Competitor]", "[Tool A] vs [Tool B]").
+  Creating honest, fact-checked comparison hubs with objective feature tables (including what the competitor
+  does better), clear dates and interactive demos captures high-intent traffic (4x to 24x higher conversion
+  rate than generic organic visits).
+- **Jam Jam example**: alongside `/songsterr-alternative/`, the site shipped a dedicated 10-language pillar
+  `/landr-alternative/` (with an embedded local mastering dropzone) plus 4 comparative guides
+  (`/blog/free-stem-splitter-alternatives/`, `/blog/free-vocal-remover-alternatives/`,
+  `/blog/chordify-alternatives-free/`, `/blog/free-audio-lyrics-transcription-alternatives/`), immediately
+  picked up by `PerplexityBot` within 24 hours of Google Indexing / IndexNow submission.
+
+### 14.3 Human CTR hygiene on `<title>` tags
+
+- **Generic rule**: even if bots ignore capitalization, human searchers skip lowercase, cryptic or truncated
+  titles on Google and Bing. Start every `<title>` with a clean capital letter, put the user's exact intent
+  first, stay concise (<= 60 Latin chars), and remove redundant phrasing.
+- **Jam Jam example**: two GSC CTR optimization waves rewrote lowercase/long titles across 10 languages
+  (Wave 1: 6 high-impression instrument tuners; Wave 2: 16 high-impression / low-CTR pages identified from
+  Search Console), keeping the primary keyword intact while making the title look trustworthy and clickable.
