@@ -78,8 +78,8 @@ pre code { background: none; padding: 0; }
 blockquote { margin: 3mm 0; padding: 1mm 4mm; border-left: 3px solid #2f6f5e; color: #444; background: #f7faf9; }
 a { color: #1d5d92; }
 </style></head><body>
-<section class="cover"><h1>Complete guide to Google and AI assistant search visibility</h1>
-<p>Method, practices, adjustments and examples drawn from a real overhaul of 700 pages in 10 languages: measured audit, technical work, content, translations, submission, measurement, off-site actions, pitfalls met and autonomous procedure.</p>
+<section class="cover"><h1>Complete guide to Google, Bing, AI assistant and App Store visibility</h1>
+<p>Method, practices, field forensics and worked examples drawn from a real overhaul growing from 700 to 1,400+ pages in 10 languages: measured audit, technical work, content, translations, submission, Bing &amp; OpenAI Search benchmarking, off-site authority, mobile ASO, pitfalls met and autonomous procedure.</p>
 <small>Version of ${today}. Worked example: jam-jam.org. Generated from the geo-seo skill knowledge base.</small></section>
 <section class="toc"><h1>Table of contents</h1><ul>${tocHtml}</ul></section>
 ${body}

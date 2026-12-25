@@ -34,6 +34,8 @@ Script: `~/.claude/skills/geo-seo/scripts/geo_audit.py` (standard library, Pytho
 | Sitemap sample, aggregated problems | `python3 <script> crawl https://site --max 40 [--ignore-prefix /app/]` |
 | Submit sitemaps to Search Console | `GSC_SERVICE_ACCOUNT=... python3 scripts/gsc_submit.py --property sc-domain:site --sitemap URL` |
 | Notify Bing/Yandex/Naver (IndexNow) | `INDEXNOW_KEY=... python3 scripts/indexnow.py --host site --sitemap URL` |
+| Audit Bing index, clicks & `InLinks` | `BING_WEBMASTER_API_KEY=... python3 scripts/bing_audit.py --site https://site/` |
+| Benchmark AI Search citations (OpenAI) | `OPENAI_API_KEY=... python3 scripts/llm_benchmark.py --prompts prompts.json --brand Brand --domain site` |
 
 Exit codes: 0 success, 2 invalid arguments or configuration, 4 network unreachable, 1 error.
 Local values (IndexNow key, service account) go in `local.env`, never in a versioned file.
@@ -65,4 +67,4 @@ If a script fails: read the error, fix the script (`scripts/`), run `python3 -m 
 
 ## References
 
-`references/00-overview.md` to `10-field-lessons-and-aso.md` (see `10-field-lessons-and-aso.md` for the generic decision playbook illustrated by Jam Jam's December 2026 GEO forensics, GitHub/directory off-site strategy, server-cost protection and App Store / Google Play ASO), and `references/templates/` (panel questions, e-mail, API examples README, JSON-LD graph, llms.txt, robots.txt, Search Console queries). Version written for human reading: `references/COMPLETE-GUIDE.pdf` (if generated).
+`references/00-overview.md` to `10-field-lessons-and-aso.md` (see `10-field-lessons-and-aso.md` for the generic decision playbook illustrated by Jam Jam's December 2026 GEO forensics, GitHub/directory off-site strategy, server-cost protection and App Store / Google Play ASO), and `references/templates/` (panel questions, LLM benchmark prompts, ASO checklist, e-mail, API examples README, JSON-LD graph, llms.txt, robots.txt, Search Console queries). Version written for human reading: `references/COMPLETE-GUIDE.pdf` (if generated).

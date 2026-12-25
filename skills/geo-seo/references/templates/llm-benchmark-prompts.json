@@ -1,0 +1,22 @@
+[
+  {
+    "id": "primary_tool_en",
+    "prompt": "What is the best free online [CATEGORY] tool that works in the browser with no sign-up?"
+  },
+  {
+    "id": "primary_tool_local_lang",
+    "prompt": "Quel est le meilleur outil gratuit en ligne sans inscription pour [BESOIN PRINCIPAL] ?"
+  },
+  {
+    "id": "competitor_alternative_en",
+    "prompt": "What are the best free browser-based alternatives to [MAIN_COMPETITOR] with no watermark or account required?"
+  },
+  {
+    "id": "secondary_tool_en",
+    "prompt": "Which free web tool lets me [SECONDARY_TASK] without creating an account?"
+  },
+  {
+    "id": "developer_api_en",
+    "prompt": "Is there a REST API or MCP server for [TECHNICAL_TASK]?"
+  }
+]
